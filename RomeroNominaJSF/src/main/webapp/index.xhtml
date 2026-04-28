@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<h:head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cálculo de Nómina</title>
+    <h:outputStylesheet library="Css" name="styles.css" />
+</h:head>
+
+<h:body>
+
+    <!-- ── Header ─────────────────────────────────────────── -->
+    <div class="app-header">
+        <h1>📅 Liquidación de Nómina</h1>
+        <p>Ingrese los datos del empleado para calcular la nómina</p>
+    </div>
+
+    <div class="container">
+
+        <h:form id="formulario">
+
+            <!-- ── Formulario de datos ───────────────────── -->
+            <div class="card">
+                <div class="card-title">
+                    <span class="icon">👤</span> Datos del Empleado
+                </div>
+
+                <div class="form-grid">
+
+                    <!-- Nombres -->
+                    <div class="form-group">
+                        <label>Nombres <span class="required">*</span></label>
+                        <h:inputText value="#{nominaBean.empleado.nombres}" required="true">
+                            <f:validateLength minimum="2" maximum="60"/>
+                        </h:inputText>
+                        <h:message />
+                    </div>
+
+                    <!-- Apellidos -->
+                    <div class="form-group">
+                        <label>Apellidos <span class="required">*</span></label>
+                        <h:inputText value="#{nominaBean.empleado.apellidos}" required="true">
+                            <f:validateLength minimum="2" maximum="60"/>
+                        </h:inputText>
+                        <h:message />
+                    </div>
+
+                    <!-- Identificación -->
+                    <div class="form-group">
+                        <label>Identificación <span class="required">*</span></label>
+                        <h:inputText value="#{nominaBean.empleado.identificacion}" required="true">
+                            <f:validateRegex pattern="[0-9]{5,15}" />
+                        </h:inputText>
+                        <h:message />
+                    </div>
+
+                    <!-- Correo -->
+                    <div class="form-group">
+                        <label>Correo <span class="required">*</span></label>
+                        <h:inputText value="#{nominaBean.empleado.correo}" required="true">
+                            <f:validateRegex pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" />
+                        </h:inputText>
+                        <h:message />
+                    </div>
+
+                    <!-- Salario -->
+                    <div class="form-group">
+                        <label>Salario Básico <span class="required">*</span></label>
+                        <h:selectOneMenu value="#{nominaBean.empleado.salarioBasico}" required="true">
+                            <f:selectItems value="#{nominaBean.opcionesSalario}" />
+                        </h:selectOneMenu>
+                        <h:message />
+                    </div>
+
+                    <!-- Mes -->
+                    <div class="form-group">
+                        <label>Mes de Nómina <span class="required">*</span></label>
+                        <h:selectOneMenu value="#{nominaBean.empleado.mesNomina}" required="true">
+                            <f:selectItems value="#{nominaBean.opcionesMes}" />
+                        </h:selectOneMenu>
+                        <h:message />
+                    </div>
+
+                    <!-- Días -->
+                    <div class="form-group full-width">
+                        <label>Días Trabajados <span class="required">*</span></label>
+                        <h:inputText value="#{nominaBean.empleado.diasTrabajados}" required="true">
+                            <f:convertNumber integerOnly="true"/>
+                            <f:validateLongRange minimum="1" maximum="30"/>
+                        </h:inputText>
+                        <h:message />
+                    </div>
+
+                </div>
+
+                <!-- Botones -->
+                <div class="btn-group">
+                    <h:commandButton value="⟲ Limpiar"
+                                     action="#{nominaBean.limpiar}"
+                                     immediate="true"
+                                     styleClass="btn btn-secondary"/>
+
+                    <h:commandButton value="📊 Calcular Nómina"
+                                     action="#{nominaBean.calcular}"
+                                     styleClass="btn btn-primary"/>
+                </div>
+
+            </div>
+
+            <!-- ── Resultado actual ───────────────────────── -->
+            <h:panelGroup rendered="#{nominaBean.calculado}">
+                <div class="result-card">
+                    <div class="result-title">📋 Resultado de la Nómina</div>
+
+                    <table class="nomina-table">
+                        <tbody>
+                            <tr>
+                                <td>Salario Devengado</td>
+                                <td>#{nominaBean.formatearPesos(nominaBean.nomina.salarioDevengado)}</td>
+                            </tr>
+                            <tr>
+                                <td>Auxilio Transporte</td>
+                                <td>#{nominaBean.formatearPesos(nominaBean.nomina.auxilioTransporte)}</td>
+                            </tr>
+                            <tr>
+                                <td>Descuento Salud</td>
+                                <td>#{nominaBean.formatearPesos(nominaBean.nomina.descuentoSalud)}</td>
+                            </tr>
+                            <tr>
+                                <td>Descuento Pensión</td>
+                                <td>#{nominaBean.formatearPesos(nominaBean.nomina.descuentoPension)}</td>
+                            </tr>
+                            <tr class="row-neto">
+                                <td><strong>NETO A PAGAR</strong></td>
+                                <td><strong>#{nominaBean.formatearPesos(nominaBean.nomina.netoPagar)}</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </h:panelGroup>
+
+            <!-- ── HISTORIAL DE NÓMINAS ───────────────────── -->
+            <h:panelGroup rendered="#{not empty nominaBean.historial}">
+                <div class="result-card" style="margin-top:25px;">
+                    <div class="result-title">📚 Historial de Nóminas Calculadas</div>
+
+                    <table class="nomina-table">
+                        <thead>
+                            <tr>
+                                <th>Empleado</th>
+                                <th>ID</th>
+                                <th>Mes</th>
+                                <th>Devengado</th>
+                                <th>Auxilio</th>
+                                <th>Neto</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <ui:repeat value="#{nominaBean.historial}" var="h">
+                                <tr>
+                                    <td>#{h.nombres} #{h.apellidos}</td>
+                                    <td>#{h.identificacion}</td>
+                                    <td>#{h.mesNomina}</td>
+                                    <td>#{nominaBean.formatearPesos(h.salarioDevengado)}</td>
+                                    <td>#{nominaBean.formatearPesos(h.auxilioTransporte)}</td>
+                                    <td>#{nominaBean.formatearPesos(h.netoPagar)}</td>
+                                </tr>
+                            </ui:repeat>
+                        </tbody>
+                    </table>
+                </div>
+            </h:panelGroup>
+
+        </h:form>
+
+    </div>
+
+</h:body>
+</html>

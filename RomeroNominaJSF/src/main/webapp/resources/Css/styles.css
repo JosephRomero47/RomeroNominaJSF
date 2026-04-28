@@ -1,0 +1,296 @@
+/* ── Reset y base ───────────────────────────────────── */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: 'Segoe UI', Arial, sans-serif;
+	background: #f0f4f8;
+	color: #2d3748;
+	min-height: 100vh;
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.app-header {
+	background: linear-gradient(135deg, #1a56db 0%, #1e40af 100%);
+	color: #fff;
+	padding: 28px 40px;
+	box-shadow: 0 4px 12px rgba(26, 86, 219, .35);
+}
+
+.app-header h1 {
+	font-size: 2rem;
+	font-weight: 700;
+	letter-spacing: -0.5px;
+}
+
+.app-header p {
+	margin-top: 6px;
+	opacity: .85;
+	font-size: .95rem;
+}
+
+/* ── Contenedor ─────────────────────────────────────── */
+.container {
+	max-width: 860px;
+	margin: 36px auto;
+	padding: 0 20px;
+}
+
+/* ── Tarjeta formulario ─────────────────────────────── */
+.card {
+	background: #fff;
+	border-radius: 14px;
+	padding: 32px 36px;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, .09);
+	margin-bottom: 28px;
+}
+
+.card-title {
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: #1a56db;
+	border-bottom: 2px solid #e8f0fe;
+	padding-bottom: 12px;
+	margin-bottom: 24px;
+}
+
+.card-title .icon {
+	margin-right: 8px;
+}
+
+/* ── Grid del formulario ────────────────────────────── */
+.form-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 20px 28px;
+}
+
+.form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.form-group.full-width {
+	grid-column: 1/-1;
+}
+
+.form-group label {
+	font-size: .85rem;
+	font-weight: 600;
+	color: #4a5568;
+	text-transform: uppercase;
+	letter-spacing: .4px;
+}
+
+.required {
+	color: #e53e3e;
+	margin-left: 2px;
+}
+
+/* ── Inputs y selects ───────────────────────────────── */
+.form-group input,
+.form-group select {
+	width: 100%;
+	padding: 10px 14px;
+	border: 1.5px solid #cbd5e0;
+	border-radius: 8px;
+	font-size: .95rem;
+	color: #2d3748;
+	background: #f7fafc;
+	transition: border-color .2s, box-shadow .2s;
+	outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+	border-color: #1a56db;
+	box-shadow: 0 0 0 3px rgba(26, 86, 219, .15);
+	background: #fff;
+}
+
+.form-group select {
+	cursor: pointer;
+}
+
+/* ── Mensajes de error ──────────────────────────────── */
+.ui-message-error {
+	color: #c53030;
+	font-size: .82rem;
+	margin-top: 2px;
+}
+
+/* ── Botones ────────────────────────────────────────── */
+.btn-group {
+	display: flex;
+	gap: 14px;
+	margin-top: 28px;
+	justify-content: flex-end;
+}
+
+.btn {
+	padding: 11px 26px;
+	border: none;
+	border-radius: 8px;
+	font-size: .95rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: transform .15s, box-shadow .15s;
+}
+
+.btn:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+}
+
+.btn:active {
+	transform: translateY(0);
+}
+
+.btn-primary {
+	background: linear-gradient(135deg, #1a56db, #1e40af);
+	color: #fff;
+}
+
+.btn-secondary {
+	background: #edf2f7;
+	color: #4a5568;
+	border: 1.5px solid #cbd5e0;
+}
+
+/* ── Tarjeta resultado ──────────────────────────────── */
+.result-card {
+	background: #fff;
+	border-radius: 14px;
+	padding: 32px 36px;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, .09);
+	border-top: 4px solid #1a56db;
+}
+
+.result-title {
+	font-size: 1.15rem;
+	font-weight: 700;
+	color: #1a56db;
+	margin-bottom: 22px;
+}
+
+/* ── Info empleado ──────────────────────────────────── */
+.empleado-info {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px 28px;
+	background: #f7fafc;
+	border-radius: 10px;
+	padding: 18px 22px;
+	margin-bottom: 24px;
+}
+
+.info-item {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.info-label {
+	font-size: .75rem;
+	font-weight: 700;
+	color: #718096;
+	text-transform: uppercase;
+	letter-spacing: .4px;
+}
+
+.info-value {
+	font-size: .95rem;
+	font-weight: 600;
+	color: #2d3748;
+}
+
+/* ── Tabla nómina ───────────────────────────────────── */
+.nomina-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: .95rem;
+}
+
+.nomina-table th {
+	background: #1a56db;
+	color: #fff;
+	padding: 12px 18px;
+	text-align: left;
+	font-weight: 600;
+}
+
+.nomina-table th:last-child {
+	text-align: right;
+}
+
+.nomina-table td {
+	padding: 11px 18px;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.nomina-table td:last-child {
+	text-align: right;
+	font-weight: 600;
+}
+
+.row-devengado {
+	background: #ebf8ff;
+}
+
+.row-auxilio {
+	background: #f0fff4;
+}
+
+.row-descuento {
+	background: #fff5f5;
+	color: #c53030;
+}
+
+.row-neto td {
+	background: #1a56db !important;
+	color: #fff !important;
+	font-size: 1.05rem;
+	font-weight: 700;
+}
+
+.badge-noaplica {
+	display: inline-block;
+	background: #fed7d7;
+	color: #c53030;
+	font-size: .72rem;
+	font-weight: 700;
+	padding: 2px 8px;
+	border-radius: 20px;
+	margin-left: 8px;
+	vertical-align: middle;
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width : 600px) {
+	.form-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.empleado-info {
+		grid-template-columns: 1fr;
+	}
+
+	.btn-group {
+		flex-direction: column;
+	}
+
+	.card,
+	.result-card {
+		padding: 22px 18px;
+	}
+
+	.app-header {
+		padding: 20px 18px;
+	}
+}
